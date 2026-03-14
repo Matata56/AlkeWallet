@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/alke_blue">
+
+    <!-- Header idéntico al Home normal -->
+    <TextView android:id="@+id/tvInicio"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="Inicio" android:textColor="@color/alke_white"
+        android:textSize="20sp" android:textStyle="bold"
+        android:layout_marginTop="24dp" android:layout_marginStart="24dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"/>
+
+    <ImageView android:id="@+id/ivNotification"
+        android:layout_width="28dp" android:layout_height="28dp"
+        android:src="@android:drawable/ic_dialog_info"
+        android:contentDescription="Notificaciones"
+        android:layout_marginTop="24dp" android:layout_marginEnd="24dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"/>
+
+    <ImageView android:id="@+id/ivPerfil"
+        android:layout_width="48dp" android:layout_height="48dp"
+        android:src="@drawable/ic_launcher_foreground"
+        android:background="@color/alke_white"
+        android:contentDescription="Foto de perfil"
+        android:layout_marginTop="20dp" android:layout_marginStart="24dp"
+        app:layout_constraintTop_toBottomOf="@id/tvInicio"
+        app:layout_constraintStart_toStartOf="parent"/>
+
+    <TextView android:id="@+id/tvSaludo"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="¡Hola, Usuario!" android:textColor="@color/alke_white"
+        android:textSize="16sp" android:layout_marginStart="12dp"
+        app:layout_constraintTop_toTopOf="@id/ivPerfil"
+        app:layout_constraintBottom_toBottomOf="@id/ivPerfil"
+        app:layout_constraintStart_toEndOf="@id/ivPerfil"/>
+
+    <TextView android:id="@+id/tvBalanceLabel"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="@string/balance" android:textColor="@color/alke_white"
+        android:textSize="14sp"
+        android:layout_marginTop="24dp" android:layout_marginStart="24dp"
+        app:layout_constraintTop_toBottomOf="@id/ivPerfil"
+        app:layout_constraintStart_toStartOf="parent"/>
+
+    <!-- Balance en cero porque está vacío -->
+    <TextView android:id="@+id/tvCantidad"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="$ 0.00" android:textColor="@color/alke_white"
+        android:textSize="32sp" android:textStyle="bold"
+        android:layout_marginTop="4dp" android:layout_marginStart="24dp"
+        app:layout_constraintTop_toBottomOf="@id/tvBalanceLabel"
+        app:layout_constraintStart_toStartOf="parent"/>
+
+    <!-- Card blanca con estado vacío -->
+    <androidx.cardview.widget.CardView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="24dp"
+        app:cardCornerRadius="24dp"
+        app:cardBackgroundColor="@color/alke_white"
+        app:layout_constraintTop_toBottomOf="@id/tvCantidad"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <!-- Botones igual que la Home normal -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnEnviar"
+                    android:layout_width="0dp" android:layout_height="48dp"
+                    android:layout_weight="1"
+                    android:text="@string/btn_enviar"
+                    android:textColor="@color/alke_white"
+                    android:backgroundTint="@color/alke_green"
+                    android:layout_marginEnd="8dp"
+                    app:cornerRadius="24dp"/>
+
+                <Button
+                    android:id="@+id/btnIngresar"
+                    android:layout_width="0dp" android:layout_height="48dp"
+                    android:layout_weight="1"
+                    android:text="@string/btn_ingresar"
+                    android:textColor="@color/alke_white"
+                    android:backgroundTint="@color/alke_blue"
+                    android:layout_marginStart="8dp"
+                    app:cornerRadius="24dp"/>
+            </LinearLayout>
+
+            <!--
+                Imagen representativa del estado vacío.
+                Centrada en la card.
+            -->
+            <ImageView
+                android:layout_width="120dp"
+                android:layout_height="120dp"
+                android:src="@drawable/ic_launcher_foreground"
+                android:contentDescription="Sin transacciones"
+                android:layout_gravity="center"
+                android:layout_marginTop="40dp"/>
+
+            <!-- Texto que indica que no hay transacciones -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Aún no tenés transacciones"
+                android:textColor="@color/alke_text_medium"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:layout_gravity="center"
+                android:layout_marginTop="16dp"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Empezá enviando o recibiendo dinero"
+                android:textColor="@color/alke_text_medium"
+                android:textSize="13sp"
+                android:layout_gravity="center"
+                android:layout_marginTop="8dp"/>
+
+        </LinearLayout>
+    </androidx.cardview.widget.CardView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

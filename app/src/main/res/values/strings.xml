@@ -1,0 +1,22 @@
+<resources>
+    <string name="app_name">Alke Wallet</string>
+    <string name="btn_crear_cuenta">Crear nueva cuenta</string>
+    <string name="btn_ya_tiene_cuenta">Ya tengo cuenta</string>
+    <string name="hint_email">Correo electrónico</string>
+    <string name="hint_password">Contraseña</string>
+    <string name="hint_nombre">Nombre completo</string>
+    <string name="hint_confirmar_password">Confirmar contraseña</string>
+    <string name="btn_login">Ingresar</string>
+    <string name="btn_signup">Registrarse</string>
+    <string name="olvidaste_password">¿Olvidaste tu contraseña?</string>
+    <string name="btn_enviar">Enviar plata</string>
+    <string name="btn_ingresar">Ingresar plata</string>
+    <string name="balance">Saldo disponible</string>
+    <string name="mi_perfil">Mi perfil</string>
+    <string name="nota_transferencia">Nota de transferencia</string>
+    <string name="cantidad_ingresar">Monto a transferir</string>
+    <string name="sin_transacciones">Aún no tienes transacciones</string>
+    <string name="comenzar_transacciones">Empieza enviando o recibiendo plata</string>
+    <string name="ya_tengo_cuenta">Ya tengo cuenta</string>
+    <string name="crear_cuenta_nueva">Crear una cuenta nueva</string>
+</resources>

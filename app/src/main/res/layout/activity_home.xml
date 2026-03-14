@@ -1,0 +1,264 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/alke_blue">
+
+    <!-- Título "Inicio" arriba a la izquierda -->
+    <TextView
+        android:id="@+id/tvInicio"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Inicio"
+        android:textColor="@color/alke_white"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:layout_marginTop="24dp"
+        android:layout_marginStart="24dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"/>
+
+    <!-- Ícono de campana (notificaciones) arriba a la derecha -->
+    <ImageView
+        android:id="@+id/ivNotification"
+        android:layout_width="28dp"
+        android:layout_height="28dp"
+        android:src="@android:drawable/ic_dialog_info"
+        android:contentDescription="Notificaciones"
+        android:layout_marginTop="24dp"
+        android:layout_marginEnd="24dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"/>
+
+    <!-- Foto de perfil del usuario -->
+    <ImageView
+        android:id="@+id/ivPerfil"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:src="@drawable/ic_launcher_foreground"
+        android:background="@color/alke_white"
+        android:contentDescription="Foto de perfil"
+        android:layout_marginTop="20dp"
+        android:layout_marginStart="24dp"
+        app:layout_constraintTop_toBottomOf="@id/tvInicio"
+        app:layout_constraintStart_toStartOf="parent"/>
+
+    <!-- Saludo al usuario -->
+    <TextView
+        android:id="@+id/tvSaludo"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="¡Hola, Usuario!"
+        android:textColor="@color/alke_white"
+        android:textSize="16sp"
+        android:layout_marginStart="12dp"
+        app:layout_constraintTop_toTopOf="@id/ivPerfil"
+        app:layout_constraintBottom_toBottomOf="@id/ivPerfil"
+        app:layout_constraintStart_toEndOf="@id/ivPerfil"/>
+
+    <!-- Texto "Balance" -->
+    <TextView
+        android:id="@+id/tvBalanceLabel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/balance"
+        android:textColor="@color/alke_white"
+        android:textSize="14sp"
+        android:layout_marginTop="24dp"
+        android:layout_marginStart="24dp"
+        app:layout_constraintTop_toBottomOf="@id/ivPerfil"
+        app:layout_constraintStart_toStartOf="parent"/>
+
+    <!-- Monto del balance -->
+    <TextView
+        android:id="@+id/tvCantidad"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="$ 25,000.00"
+        android:textColor="@color/alke_white"
+        android:textSize="32sp"
+        android:textStyle="bold"
+        android:layout_marginTop="4dp"
+        android:layout_marginStart="24dp"
+        app:layout_constraintTop_toBottomOf="@id/tvBalanceLabel"
+        app:layout_constraintStart_toStartOf="parent"/>
+
+    <!--
+        Card blanca que ocupa el resto de la pantalla.
+        Tiene esquinas redondeadas arriba con cardCornerRadius.
+    -->
+    <androidx.cardview.widget.CardView
+        android:id="@+id/cardWhite"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="24dp"
+        app:cardCornerRadius="24dp"
+        app:cardBackgroundColor="@color/alke_white"
+        app:layout_constraintTop_toBottomOf="@id/tvCantidad"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <!-- Fila con los dos botones de acción -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <!--
+                    Botón "Enviar dinero": fondo verde, bordes redondeados.
+                    layout_weight="1" hace que ocupe la mitad del espacio.
+                -->
+                <Button
+                    android:id="@+id/btnEnviar"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_weight="1"
+                    android:text="@string/btn_enviar"
+                    android:textColor="@color/alke_white"
+                    android:backgroundTint="@color/alke_green"
+                    android:layout_marginEnd="8dp"
+                    app:cornerRadius="24dp"/>
+
+                <!-- Botón "Ingresar dinero": fondo celeste, bordes redondeados -->
+                <Button
+                    android:id="@+id/btnIngresar"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_weight="1"
+                    android:text="@string/btn_ingresar"
+                    android:textColor="@color/alke_white"
+                    android:backgroundTint="@color/alke_blue"
+                    android:layout_marginStart="8dp"
+                    app:cornerRadius="24dp"/>
+            </LinearLayout>
+
+            <!-- ============ TRANSACCIÓN 1 ============ -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginTop="20dp">
+
+                <!-- Foto del usuario de la transacción -->
+                <ImageView
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:src="@drawable/ic_launcher_foreground"
+                    android:contentDescription="Foto usuario"/>
+
+                <!-- Nombre y fecha -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:layout_marginStart="12dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Juan Pérez"
+                        android:textColor="@color/alke_text_dark"
+                        android:textStyle="bold"
+                        android:textSize="15sp"/>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="12/03/2025"
+                        android:textColor="@color/alke_text_medium"
+                        android:textSize="12sp"/>
+                </LinearLayout>
+
+                <!--
+                    Ícono que diferencia ingreso de envío.
+                    arrow_up_float = envío (salida de dinero).
+                -->
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:src="@android:drawable/arrow_up_float"
+                    android:contentDescription="Envío"/>
+
+                <!-- Monto con signo negativo en rojo = dinero enviado -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="- $500"
+                    android:textColor="#E63946"
+                    android:textStyle="bold"
+                    android:textSize="15sp"
+                    android:layout_marginStart="8dp"/>
+            </LinearLayout>
+
+            <!-- ============ TRANSACCIÓN 2 ============ -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginTop="16dp">
+
+                <ImageView
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:src="@drawable/ic_launcher_foreground"
+                    android:contentDescription="Foto usuario"/>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:layout_marginStart="12dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="María García"
+                        android:textColor="@color/alke_text_dark"
+                        android:textStyle="bold"
+                        android:textSize="15sp"/>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="10/03/2025"
+                        android:textColor="@color/alke_text_medium"
+                        android:textSize="12sp"/>
+                </LinearLayout>
+
+                <!--
+                    arrow_down_float = ingreso (dinero recibido).
+                -->
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:src="@android:drawable/arrow_down_float"
+                    android:contentDescription="Ingreso"/>
+
+                <!-- Monto con signo positivo en verde = dinero recibido -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="+ $1,200"
+                    android:textColor="@color/alke_green"
+                    android:textStyle="bold"
+                    android:textSize="15sp"
+                    android:layout_marginStart="8dp"/>
+            </LinearLayout>
+
+        </LinearLayout>
+    </androidx.cardview.widget.CardView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
